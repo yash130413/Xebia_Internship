@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resume Analyzer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero-panel">
+      <div class="hero-copy">
+        <span class="eyebrow">AI Resume Analyzer</span>
+        <h1>Turn every resume into hiring intelligence.</h1>
+        <p>Upload resumes, uncover strengths, spot skill gaps, and generate interview-ready insights in seconds.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#upload">Upload Resume</a>
+          <a class="btn btn-secondary" href="#dashboard">View Dashboard</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="glass-card card-feature">
+          <div class="card-label">Smart Summary</div>
+          <h2>Resume overview</h2>
+          <p>Extracted experience, skills, and match score from any resume format.</p>
+        </div>
+        <div class="glass-card card-stats">
+          <div class="stat-row">
+            <div>
+              <span class="stat-value">92%</span>
+              <span class="stat-label">Skill match</span>
+            </div>
+            <div>
+              <span class="stat-value">4.7</span>
+              <span class="stat-label">Candidate rating</span>
+            </div>
+          </div>
+        </div>
+        <div class="glass-pill">AI-powered insights</div>
+      </div>
+    </header>
+
+    <main>
+      <section id="upload" class="section upload-section">
+        <div class="section-copy">
+          <h2>Upload your resume</h2>
+          <p>Drag and drop a PDF to start instant analysis. Supported format: PDF only, up to 5MB.</p>
+        </div>
+        <div class="upload-card glass-card" id="uploadDropzone">
+          <div class="upload-icon">📄</div>
+          <p class="upload-message">Drop PDF here or click to browse</p>
+          <span class="upload-hint">Fast, private, and secure processing.</span>
+          <input id="resumeInput" type="file" accept="application/pdf" aria-label="Upload resume PDF" />
+          <div class="upload-preview hidden">
+            <p class="preview-label">Selected file</p>
+            <p class="preview-name"></p>
+            <p class="preview-size"></p>
+          </div>
+          <div class="analysis-summary hidden" aria-live="polite">
+            <h3>Analysis results</h3>
+            <ol class="analysis-list"></ol>
+          </div>
+          <div class="resume-details hidden" aria-live="polite">
+            <div class="resume-details-header">
+              <div>
+                <h3>Resume preview</h3>
+                <p>Organized sections for quick review and insight extraction.</p>
+              </div>
+            </div>
+            <div class="resume-details-grid"></div>
+          </div>
+          <div class="upload-loading hidden">Analyzing PDF...</div>
+          <p class="upload-error hidden" role="alert"></p>
+        </div>
+        <button id="downloadReportBtn" class="btn btn-secondary">Download PDF Report</button>
+      </section>
+
+      <section id="dashboard" class="section dashboard-section">
+        <div class="section-heading">
+          <span class="eyebrow">Analysis Dashboard</span>
+          <h2>Hiring insights in one place</h2>
+        </div>
+        <div class="dashboard-grid">
+          <div class="glass-card dashboard-card">
+            <h3>Candidate score</h3>
+            <p class="large-number">87</p>
+            <p>Adjusted fit score based on role requirements and resume strength.</p>
+          </div>
+          <div class="glass-card dashboard-card">
+            <h3>Skills snapshot</h3>
+            <ul>
+              <li>AI & ML</li>
+              <li>Product Strategy</li>
+              <li>Data Visualization</li>
+            </ul>
+          </div>
+          <div class="glass-card dashboard-card">
+            <h3>Experience breakdown</h3>
+            <p>5 yrs leadership, 3 yrs product, 2 yrs analytics.</p>
+          </div>
+          <div class="glass-card dashboard-card">
+            <h3>Action items</h3>
+            <ol>
+              <li>Refine keywords for job title</li>
+              <li>Highlight certifications</li>
+              <li>Showcase measurable impacts</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="upload.js"></script>
+</body>
+</html>
